@@ -115,7 +115,9 @@
 .shell { position: absolute; inset: 0; }
 .shell-bg { position: absolute; inset: -30px; filter: blur(12px) saturate(0.9); }
 .shell-wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251, 236, 200, 0.82), rgba(251, 236, 200, 0.7)); }
-.shell-main { position: absolute; inset: 112px 70px 40px; display: flex; align-items: center; justify-content: center; }
+.shell-main { position: absolute; inset: 112px 70px 40px; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; scrollbar-width: thin; }
+/* Canh giữa an toàn: nội dung thấp thì ở giữa, cao hơn khung thì cuộn được (không tràn lên thanh trên) */
+.shell-main > * { margin: auto; }
 .stepdone { width: 1200px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 44px 60px; }
 .sd-ic { font-size: 110px; }
 .stepdone h2 { font-size: 48px; font-weight: 900; }
@@ -178,7 +180,7 @@
 .gr-ex-ro { color: var(--ink-2); font-weight: 700; font-size: 18px; }
 .gr-ex-vi { font-weight: 800; color: var(--teal-d); font-size: 20px; }
 .gr-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.gr-actions { display: flex; justify-content: flex-end; }
+.gr-actions { display: flex; justify-content: flex-end; position: sticky; bottom: 0; z-index: 2; padding: 22px 0 4px; background: linear-gradient(180deg, transparent, rgba(248, 237, 212, 0.92) 45%); }
 
 /* ===== Nghe ===== */
 .listen { width: 1460px; display: flex; flex-direction: column; gap: 20px; }
