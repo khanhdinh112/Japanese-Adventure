@@ -644,3 +644,55 @@
 .voice-tip { font-weight: 600; opacity: 0.8; font-size: 15px; }
 .voice-status.none { flex-direction: column; align-items: stretch; }
 .is-phone .voice-tip { font-size: 16px; }
+
+/* ---------- Luyện tập & Gói từ vựng (điện thoại) ---------- */
+.is-phone .practice { display: flex; flex-direction: column; }
+.is-phone .pr-main { position: relative; inset: auto; flex: 1; min-height: 0; padding: 4px 14px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.is-phone .pr-menu { width: 100%; max-width: 900px; padding: 16px 20px; gap: 10px; }
+.is-phone .pr-menu h2 { font-size: 30px; }
+.is-phone .pr-sub { font-size: 19px; }
+.is-phone .pr-empty { font-size: 19px; padding: 10px 14px; }
+.is-phone .pr-modes { gap: 12px; }
+.is-phone .pr-mode { gap: 14px; padding: 12px 14px; border-radius: 18px; box-shadow: 0 4px 0 rgba(58, 42, 44, 0.85); }
+.is-phone .pm-ic { font-size: 46px; }
+.is-phone .pm-tx b { font-size: 22px; }
+.is-phone .pm-tx small { font-size: 17px; }
+.is-port .pr-modes { grid-template-columns: 1fr; }
+
+.is-phone .pr-play, .is-phone .pr-quiz, .is-phone .pr-done { width: 100%; max-width: 900px; gap: 12px; }
+.is-phone .pr-play.paper { padding: 14px 18px; }
+.is-phone .pr-ro { font-size: 22px; }
+.is-phone .pr-note { font-size: 17px; }
+.is-phone .qo-small { font-size: 34px; }
+.is-phone .pr-opts .quiz-opt, .is-phone .pr-opts.quiz-opts-text .quiz-opt { min-height: 0; }
+.is-phone .pr-opts.quiz-opts-text .quiz-opt { font-size: 22px; }
+.is-port .pr-opts { grid-template-columns: repeat(2, 1fr); }
+.is-phone .pr-flash { width: 100%; min-height: 0; padding: 18px; gap: 8px; border-radius: 22px; box-shadow: 0 6px 0 rgba(58, 42, 44, 0.85); }
+.is-land .pr-flash { flex-direction: row; gap: 24px; }
+.is-phone .pf-jp { font-size: 72px; }
+.is-phone .pf-ro { font-size: 26px; }
+.is-phone .pf-hint { font-size: 18px; }
+.is-phone .pf-ic { font-size: 72px; }
+.is-phone .pf-vi { font-size: 36px; }
+.is-phone .pf-ex { font-size: 21px; }
+.is-phone .pr-fb { font-size: 19px; padding: 10px 14px; gap: 10px; }
+.is-phone .ps-pic { font-size: 64px; }
+.is-phone .ps-jp { font-size: 58px; }
+.is-phone .ps-ro { font-size: 24px; }
+.is-phone .ps-vi { font-size: 24px; }
+.is-phone .ps-line { font-size: 20px; padding: 6px 12px; }
+.is-phone .pr-row { gap: 12px; }
+
+.is-phone .packs { width: 100%; max-width: 1000px; padding: 14px 16px; gap: 12px; }
+.is-phone .pk-head h2 { font-size: 26px; }
+.is-phone .pk-head p { font-size: 18px; }
+.is-phone .pk-grid { gap: 12px; }
+.is-port .pk-grid { grid-template-columns: 1fr; }
+.is-phone .pk-card { gap: 12px; padding: 10px 14px; border-radius: 18px; box-shadow: 0 4px 0 rgba(58, 42, 44, 0.85); }
+.is-phone .pk-ic { font-size: 44px; }
+.is-phone .pk-tx b { font-size: 22px; }
+.is-phone .pk-tx small { font-size: calc(15px * var(--k)); }
+.is-phone .pk-blurb { font-size: 17px; }
+.is-phone .pack-learn { width: 100%; }
+.is-port .pack-learn { grid-template-columns: 1fr; }
+.is-phone .phw-duo .btn { font-size: 19px; padding-left: 8px; padding-right: 8px; }

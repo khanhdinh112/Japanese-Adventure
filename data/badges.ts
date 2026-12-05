@@ -23,6 +23,9 @@ export const BADGES: BadgeMeta[] = [
   { id: 'three-stars', name: 'Ngôi sao sáng', nameJp: 'ほしの こ', icon: '🌟', desc: 'Đạt 3 sao ở một stage.' },
   { id: 'streak-3', name: 'Ba ngày liền', nameJp: 'みっか れんぞく', icon: '🔥', desc: 'Học 3 ngày liên tiếp.' },
   { id: 'word-master', name: 'Bậc thầy từ vựng', nameJp: 'ことば はかせ', icon: '📚', desc: 'Tự dùng được 10 từ mới.' },
+  { id: 'pack-first', name: 'Từ mới đầu tiên', nameJp: 'あたらしい ことば', icon: '🎒', desc: 'Học xong một gói từ vựng chủ đề.' },
+  { id: 'pack-collector', name: 'Người sưu tầm từ', nameJp: 'ことばあつめ', icon: '🧺', desc: 'Học xong 3 gói từ vựng chủ đề.' },
+  { id: 'speaker', name: 'Giọng đọc dễ thương', nameJp: 'よみあげ じょうず', icon: '🎤', desc: 'Đọc theo mẫu 10 từ khác nhau ở màn Luyện tập.' },
 ];
 
 export const BADGE_BY_ID: Record<string, BadgeMeta> = Object.fromEntries(BADGES.map((b) => [b.id, b]));

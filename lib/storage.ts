@@ -20,6 +20,11 @@ export function normalizeState(raw: unknown): GameState {
     activity: parsed.activity ?? {},
     owned: Array.isArray(parsed.owned) ? parsed.owned.filter((x): x is string => typeof x === 'string') : [],
     scripts: parsed.scripts && typeof parsed.scripts === 'object' ? parsed.scripts : {},
+    packs: parsed.packs && typeof parsed.packs === 'object' ? parsed.packs : {},
+    practice: {
+      sessions: typeof parsed.practice?.sessions === 'number' ? parsed.practice.sessions : 0,
+      spoken: parsed.practice?.spoken && typeof parsed.practice.spoken === 'object' ? parsed.practice.spoken : {},
+    },
     tourSeen: typeof parsed.tourSeen === 'boolean' ? parsed.tourSeen : parsed.profile != null,
     profile: parsed.profile ? { ...parsed.profile, look: normalizeLook(parsed.profile.look) } : null,
   };

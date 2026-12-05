@@ -12,6 +12,9 @@ export type Route =
   | { name: 'journal' }
   | { name: 'parent' }
   | { name: 'letters' }
+  | { name: 'practice' }
+  | { name: 'packs' }
+  | { name: 'pack'; packId: string }
   | { name: 'admin' };
 
 export type TransitionKind = 'fade' | 'zoom' | 'wash';
@@ -30,6 +33,8 @@ export function routeKey(r: Route): string {
       return `stage:${r.stageId}:${r.step}`;
     case 'results':
       return `results:${r.stageId}`;
+    case 'pack':
+      return `pack:${r.packId}`;
     default:
       return r.name;
   }

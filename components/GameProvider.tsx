@@ -88,6 +88,9 @@ export interface GameApi {
   recordScripts: (results: { id: string; correct: boolean }[], roundDone: boolean) => void;
   startStage: (stageId: string, restart?: boolean) => void;
   seeWords: (wordIds: string[]) => void;
+  finishPack: (packId: string, wordIds: string[], score: number, total: number) => void;
+  recordPractice: (results: { id: string; correct: boolean }[], finished: boolean) => void;
+  recordSpoken: (wordId: string) => void;
   answer: (stageId: string, skill: SkillKind, correct: boolean, wordIds: string[], independent?: boolean) => void;
   useHint: (stageId: string) => void;
   completeStep: (stageId: string, step: StepKind) => void;
@@ -492,6 +495,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       startStage: (stageId, restart) =>
         dispatch({ type: 'START_STAGE', stageId, wordIds: getStage(stageId).wordIds, restart }),
       seeWords: (wordIds) => dispatch({ type: 'SEE_WORDS', wordIds }),
+      finishPack: (packId, wordIds, score, total) =>
+        dispatch({ type: 'PACK_RESULT', packId, wordIds, score, total, dateKey: dateKey() }),
+      recordPractice: (results, finished) => dispatch({ type: 'PRACTICE_RESULT', results, finished, dateKey: dateKey() }),
+      recordSpoken: (wordId) => dispatch({ type: 'SPOKEN', wordId, dateKey: dateKey() }),
       answer: (stageId, skill, correct, wordIds, independent) =>
         dispatch({ type: 'ANSWER', stageId, skill, correct, wordIds, independent }),
       useHint: (stageId) => dispatch({ type: 'USE_HINT', stageId }),

@@ -117,6 +117,23 @@ export interface GameState {
   tourSeen: boolean;
   /** Tiến độ luyện chữ theo mã chữ (vd "h:あ"): mức thuộc 0 đến 3 */
   scripts: Record<string, ScriptProgress>;
+  /** Tiến độ các gói từ vựng theo chủ đề */
+  packs: Record<string, PackProgress>;
+  /** Màn Luyện tập: số lượt chơi và số lần bé đọc theo mẫu từng từ */
+  practice: PracticeStats;
+}
+
+export interface PackProgress {
+  /** Đã học xong thẻ và làm bài kiểm tra ít nhất một lần */
+  done: boolean;
+  /** Số câu đúng cao nhất */
+  best: number;
+  plays: number;
+}
+
+export interface PracticeStats {
+  sessions: number;
+  spoken: Record<string, number>;
 }
 
 export interface ScriptProgress {
@@ -185,6 +202,8 @@ export function initialState(): GameState {
     owned: [],
     tourSeen: false,
     scripts: {},
+    packs: {},
+    practice: { sessions: 0, spoken: {} },
   };
 }
 
@@ -203,6 +222,9 @@ export type Action =
   | { type: 'SET_LOOK'; look: PlayerLook }
   | { type: 'UNLOCK_ITEM'; itemId: string }
   | { type: 'SET_TOUR_SEEN'; seen: boolean }
+  | { type: 'PACK_RESULT'; packId: string; wordIds: string[]; score: number; total: number; dateKey: string }
+  | { type: 'PRACTICE_RESULT'; results: { id: string; correct: boolean }[]; finished: boolean; dateKey: string }
+  | { type: 'SPOKEN'; wordId: string; dateKey: string }
   | { type: 'SCRIPT_RESULT'; results: { id: string; correct: boolean }[]; dateKey: string; roundDone: boolean }
   | { type: 'START_STAGE'; stageId: string; wordIds: string[]; restart?: boolean }
   | { type: 'SEE_WORDS'; wordIds: string[] }
@@ -235,6 +257,11 @@ const XP_STEP = 15;
 const XP_QUEST = 30;
 const XP_STAGE = 50;
 const XP_STAR = 15;
+const XP_PACK = 40;
+const XP_PACK_WORD = 3;
+const XP_PRACTICE_RIGHT = 2;
+const XP_PRACTICE_DONE = 10;
+const XP_SPOKEN = 3;
 
 function addActivityXp(state: GameState, dateKey: string, xp: number): Record<string, DayActivity> {
   const day = state.activity[dateKey] ?? { seconds: 0, xp: 0 };
@@ -311,6 +338,60 @@ export function reducer(state: GameState, action: Action): GameState {
       const xpGained = gained * XP_GLYPH + (action.roundDone ? XP_GLYPH_ROUND : 0);
       if (xpGained === 0) return { ...state, scripts };
       return { ...state, scripts, xp: state.xp + xpGained, activity: addActivityXp(state, action.dateKey, xpGained) };
+    }
+
+    case 'PACK_RESULT': {
+      const cur = state.packs[action.packId] ?? { done: false, best: 0, plays: 0 };
+      const words = { ...state.words };
+      for (const id of action.wordIds) {
+        const w = words[id] ?? { level: 0 as WordLevel, correct: 0, wrong: 0 };
+        words[id] = { ...w, level: w.level < 1 ? 1 : w.level };
+      }
+      const first = !cur.done;
+      const xpGained = (first ? XP_PACK : 0) + action.score * XP_PACK_WORD;
+      return {
+        ...state,
+        words,
+        xp: state.xp + xpGained,
+        activity: addActivityXp(state, action.dateKey, xpGained),
+        packs: {
+          ...state.packs,
+          [action.packId]: { done: true, best: Math.max(cur.best, action.score), plays: cur.plays + 1 },
+        },
+      };
+    }
+
+    case 'PRACTICE_RESULT': {
+      const words = { ...state.words };
+      let right = 0;
+      for (const r of action.results) {
+        const cur = words[r.id] ?? { level: 0 as WordLevel, correct: 0, wrong: 0 };
+        if (r.correct) {
+          right += 1;
+          words[r.id] = { level: cur.level < 2 ? 2 : cur.level, correct: cur.correct + 1, wrong: cur.wrong };
+        } else {
+          words[r.id] = { ...cur, wrong: cur.wrong + 1 };
+        }
+      }
+      const xpGained = right * XP_PRACTICE_RIGHT + (action.finished ? XP_PRACTICE_DONE : 0);
+      return {
+        ...state,
+        words,
+        xp: state.xp + xpGained,
+        activity: xpGained ? addActivityXp(state, action.dateKey, xpGained) : state.activity,
+        practice: { ...state.practice, sessions: state.practice.sessions + (action.finished ? 1 : 0) },
+      };
+    }
+
+    case 'SPOKEN': {
+      const n = state.practice.spoken[action.wordId] ?? 0;
+      const xpGained = n === 0 ? XP_SPOKEN : 0;
+      return {
+        ...state,
+        xp: state.xp + xpGained,
+        activity: xpGained ? addActivityXp(state, action.dateKey, xpGained) : state.activity,
+        practice: { ...state.practice, spoken: { ...state.practice.spoken, [action.wordId]: n + 1 } },
+      };
     }
 
     case 'SET_TOUR_SEEN':
