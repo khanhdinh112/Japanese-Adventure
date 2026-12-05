@@ -67,6 +67,12 @@ Xem [docs/ASSETS.md](docs/ASSETS.md) (kích thước, toạ độ, cách khai b�
 - Giọng đọc dùng Web Speech API: lần chạm đầu tiên game mở khoá âm thanh và dò giọng tiếng Nhật bằng một câu im lặng (cần cho iPhone và nhiều máy Android báo danh sách giọng rỗng). Nếu máy chưa có giọng Nhật, Cài đặt hiện hướng dẫn cài và nút “Kiểm tra lại”.
 - Chưa có service worker nên chưa chơi offline.
 
+## Luyện tập & gói từ vựng mới
+
+- **Luyện tập** (nút 🎯 trên bản đồ): ôn các từ bé đã gặp, ưu tiên từ hay sai. Có 4 trò: thẻ ghi nhớ, nối từ với hình, nghe và chọn nghĩa (không có giọng Nhật thì hiện chữ thay vì âm thanh), và đọc theo mẫu (nghe mẫu rồi bé tự xác nhận “Mình đã đọc!”, không chấm điểm giọng).
+- **Gói từ vựng** (nút 🎒): 5 gói theo chủ đề (số đếm, màu sắc, con vật, gia đình, đồ ăn) trong `data/packs.ts`, mở dần bằng tổng số sao (3 / 8 / 14 / 20 / 26). Mỗi gói học bằng thẻ rồi làm bài kiểm tra nhanh, được XP và huy hiệu.
+- Tiến độ lưu trong `GameState.packs` và `GameState.practice`; dữ liệu cũ tự được bổ sung giá trị mặc định (`lib/storage.ts`). Muốn thêm gói: thêm một mục vào `PACKS` (id từ không trùng với `data/words.ts`).
+
 ## Deploy Vercel
 
 Import repository trên Vercel, chọn **Next.js**, giữ lệnh build mặc định `npm run build`.

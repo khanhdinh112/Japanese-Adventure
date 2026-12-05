@@ -33,6 +33,14 @@ export function WorldMapScreen() {
         <button type="button" className="btn btn-block" onClick={() => go({ name: 'letters' }, { kind: 'wash' })}>
           ✍️ Góc luyện chữ
         </button>
+        <div className="wcard-duo">
+          <button type="button" className="btn btn-block" onClick={() => go({ name: 'practice' }, { kind: 'wash' })}>
+            🎯 Luyện tập
+          </button>
+          <button type="button" className="btn btn-block" onClick={() => go({ name: 'packs' }, { kind: 'wash' })}>
+            🎒 Từ vựng mới
+          </button>
+        </div>
         {next && upcoming ? (
           <button
             type="button"

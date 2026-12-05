@@ -4,6 +4,7 @@ import { STAGES, getStage } from '../data/stages';
 import type { Region, StageStub } from '../data/types';
 import { STEP_ORDER, type StepKind } from '../data/types';
 import { SCRIPTS, type ScriptId } from '../data/scripts';
+import { WORDS } from '../data/words';
 import { ALL_ITEM_COST } from '../data/wardrobe';
 import { levelInfo } from './levels';
 import { addDays, dateKey, parseKey } from './dates';
@@ -193,7 +194,27 @@ export function computeBadges(state: GameState): Set<string> {
   if (STAGES.some((s) => progressOf(state, s.id).stars === 3)) got.add('three-stars');
   if (streak(state) >= 3) got.add('streak-3');
   if (countWordsAtLevel(state, 3) >= 10) got.add('word-master');
+  const packsDone = Object.values(state.packs).filter((p) => p.done).length;
+  if (packsDone >= 1) got.add('pack-first');
+  if (packsDone >= 3) got.add('pack-collector');
+  if (Object.keys(state.practice.spoken).length >= 10) got.add('speaker');
   return got;
+}
+
+/** Gói từ đã mở chưa (theo tổng sao). */
+export function packUnlocked(state: GameState, unlockStars: number): boolean {
+  return totalStars(state) >= unlockStars;
+}
+
+export function packsDoneCount(state: GameState): number {
+  return Object.values(state.packs).filter((p) => p.done).length;
+}
+
+/** Từ đã gặp (mức từ 1) gồm cả từ trong gói, để ôn tập. */
+export function learnedWordIds(state: GameState): string[] {
+  return Object.entries(state.words)
+    .filter(([id, w]) => w.level >= 1 && WORDS[id])
+    .map(([id]) => id);
 }
 
 export function badgeCount(state: GameState): { got: number; total: number } {

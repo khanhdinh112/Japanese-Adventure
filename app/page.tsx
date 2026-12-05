@@ -11,6 +11,9 @@ import { CharacterCreation } from '../components/screens/CharacterCreation';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 import { AdminScreen } from '../components/screens/AdminScreen';
 import { LettersScreen } from '../components/screens/LettersScreen';
+import { PacksScreen } from '../components/screens/PacksScreen';
+import { PackScreen } from '../components/screens/PackScreen';
+import { PracticeScreen } from '../components/screens/PracticeScreen';
 import { JournalScreen } from '../components/screens/JournalScreen';
 import { ParentScreen } from '../components/screens/ParentScreen';
 import { RegionScreen } from '../components/screens/RegionScreen';
@@ -81,6 +84,12 @@ function Screen({ route }: { route: Route }): ReactNode {
       return <ParentScreen />;
     case 'letters':
       return <LettersScreen />;
+    case 'practice':
+      return <PracticeScreen />;
+    case 'packs':
+      return <PacksScreen />;
+    case 'pack':
+      return <PackScreen packId={route.packId} />;
     case 'admin':
       return <AdminScreen />;
   }
@@ -93,6 +102,9 @@ function moodFor(route: Route): MusicMood {
     case 'parent':
     case 'results':
     case 'letters':
+    case 'practice':
+    case 'packs':
+    case 'pack':
     case 'admin':
       return 'calm';
     case 'world':

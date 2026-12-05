@@ -1,4 +1,5 @@
 import type { Word } from './types';
+import { PACK_WORDS } from './packs';
 
 /**
  * Từ vựng Chương 1 (làng Saga, 10 chặng). Romaji dùng nguyên âm kép (ou, aa) để bé dễ gõ/đọc.
@@ -643,7 +644,7 @@ const list: Word[] = [
   },
 ];
 
-export const WORDS: Record<string, Word> = Object.fromEntries(list.map((w) => [w.id, w]));
+export const WORDS: Record<string, Word> = Object.fromEntries([...list, ...PACK_WORDS].map((w) => [w.id, w]));
 
 export function getWord(id: string): Word {
   const w = WORDS[id];
